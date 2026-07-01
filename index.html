@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F2ECE1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Verónica Virreira — Presencia Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2ECE1;
+    --paper-deep:#E9E0CF;
+    --ink:#2B2622;
+    --oxide:#A8472B;
+    --oxide-deep:#7C3220;
+    --ochre:#C08A2E;
+    --clay:#8C7B6A;
+    --line:rgba(43,38,34,0.14);
+    --white:#FBF9F4;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--oxide); color:var(--white); }
+
+  h1,h2,h3{ font-family:'Fraunces',serif; font-weight:600; margin:0; color:var(--ink); }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:11.5px;
+    color:var(--oxide-deep);
+    font-weight:500;
+  }
+  p{ line-height:1.7; color:#3a332d; font-size:16px; text-align:justify; text-justify:inter-word; hyphens:auto; }
+  a{ color:var(--oxide); }
+
+  /* progress bar */
+  #progress{
+    position:fixed; top:0; left:0; height:3px; background:var(--oxide);
+    width:0%; z-index:999; transition:width .08s linear;
+  }
+
+  /* top nav */
+  nav{
+    position:sticky; top:0; z-index:90;
+    background:rgba(242,236,225,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:14px 6vw;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:20px;
+  }
+  nav .brand{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.1em; font-weight:500; color:var(--ink); white-space:nowrap; flex-shrink:0;}
+  nav .brand b{ color:var(--oxide); }
+  .navlinks{ display:flex; gap:22px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .navlinks::-webkit-scrollbar{ display:none; }
+  .navlinks a{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.05em;
+    text-decoration:none; color:var(--clay); white-space:nowrap; padding:8px 2px;
+    border-bottom:2px solid transparent; transition:.2s;
+  }
+  .navlinks a:hover, .navlinks a.active{ color:var(--oxide-deep); border-color:var(--oxide); }
+
+  /* HERO */
+  .hero{
+    position:relative; padding:11vh 6vw 9vh; overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-stains{ position:absolute; inset:0; z-index:0; opacity:.55; pointer-events:none; }
+  .hero-inner{ position:relative; z-index:1; max-width:880px; }
+  .hero .eyebrow{ display:block; margin-bottom:22px; }
+  .hero h1{
+    font-size:clamp(40px, 7vw, 84px);
+    line-height:1.02;
+    letter-spacing:-.01em;
+  }
+  .hero h1 em{ font-style:italic; color:var(--oxide); font-weight:500; }
+  .hero .sub{
+    margin-top:22px; font-size:19px; color:var(--clay); max-width:560px; line-height:1.6;
+    font-family:'Fraunces',serif; font-style:italic; font-weight:300;
+  }
+  .hero .meta{ margin-top:40px; display:flex; gap:36px; flex-wrap:wrap;}
+  .hero .meta div{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--clay); }
+  .hero .meta div b{ display:block; color:var(--ink); font-size:13px; margin-top:4px; font-weight:500;}
+
+  /* STROKE DIVIDER (signature element) */
+  .stroke-divider{ display:block; width:100%; height:auto; margin:0; }
+  .stroke-divider path{
+    stroke-dashoffset:0;
+  }
+  html.js .stroke-divider path{
+    stroke-dasharray:1400; stroke-dashoffset:1400;
+    transition:stroke-dashoffset 1.4s cubic-bezier(.16,.8,.3,1);
+  }
+  html.js .stroke-divider.in-view path{ stroke-dashoffset:0; }
+
+  section{ padding:9vh 6vw; max-width:1180px; margin:0 auto; }
+  /* .narrow removed: paragraphs already cap reading width via .lead, section keeps consistent left edge */
+
+  .reveal{ opacity:1; transform:none; transition:opacity .8s ease, transform .8s ease; }
+  html.js .reveal{ opacity:0; transform:translateY(28px); }
+  html.js .reveal.in-view{ opacity:1; transform:translateY(0); }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  .section-head{ margin-bottom:40px; }
+  .section-head .eyebrow{ margin-bottom:10px; display:block; }
+  .section-head h2{ font-size:clamp(28px,3.4vw,42px); }
+
+  /* RESUMEN */
+  .lead{ font-size:19px; line-height:1.75; color:#3a332d; max-width:760px; }
+  .lead + .lead{ margin-top:18px; }
+
+  /* PILLARS */
+  .pillars{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:36px; }
+  .pillar{ background:var(--white); padding:34px 28px; }
+  .pillar .num{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--oxide); letter-spacing:.1em; }
+  .pillar h3{ font-size:21px; margin:14px 0 10px; }
+  .pillar p{ font-size:14.5px; margin:0; }
+  .swatch{ width:30px; height:30px; border-radius:50%; margin-bottom:16px; }
+
+  /* PLATFORM PLATES */
+  .plate{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; padding:7vh 0; border-bottom:1px solid var(--line); }
+  .plate:last-child{ border-bottom:none; }
+  .plate.rev .text{ order:2; }
+  .plate.rev .frame{ order:1; }
+  .plate .tagrow{ display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .plate .platform-name{ font-family:'Fraunces',serif; font-size:30px; font-weight:600; }
+  .status-pill{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.08em;
+    text-transform:uppercase; padding:5px 11px; border-radius:100px;
+    background:rgba(168,71,43,.1); color:var(--oxide-deep); border:1px solid rgba(168,71,43,.25);
+    white-space:nowrap;
+  }
+  .checklist{ list-style:none; margin:22px 0 0; padding:0; }
+  .checklist li{
+    position:relative; padding-left:26px; margin-bottom:14px; font-size:15px; line-height:1.6; color:#3a332d;
+    text-align:justify; text-justify:inter-word;
+  }
+  .checklist li::before{
+    content:""; position:absolute; left:0; top:7px; width:10px; height:10px;
+    background:var(--ochre); border-radius:2px; transform:rotate(45deg);
+  }
+  .note-box{
+    margin-top:20px; padding:16px 18px; background:var(--paper-deep); border-left:3px solid var(--oxide);
+    font-size:14px; line-height:1.65; color:#3a332d; text-align:justify; text-justify:inter-word;
+  }
+  .note-box b{ color:var(--oxide-deep); }
+
+  .frame{
+    background:var(--white); border:1px solid var(--line); padding:14px 14px 0;
+    box-shadow:0 24px 50px -28px rgba(43,38,34,.35);
+    transition:transform .5s cubic-bezier(.16,.8,.3,1);
+  }
+  .frame:hover{ transform:translateY(-6px); }
+  .frame img{ width:100%; display:block; border:1px solid var(--line); }
+  .frame .tag{
+    display:flex; justify-content:space-between; padding:11px 2px 14px;
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--clay); letter-spacing:.03em;
+  }
+
+  /* LINKTREE INTERACTIVE */
+  .linktree-wrap{
+    display:grid; grid-template-columns:.85fr 1.15fr; gap:64px; align-items:center;
+  }
+  .lt-demo{
+    background:var(--ink); border-radius:28px; padding:38px 26px; max-width:320px; margin:0 auto;
+    box-shadow:0 30px 60px -25px rgba(43,38,34,.5);
+  }
+  .lt-avatar{
+    width:64px; height:64px; border-radius:50%; margin:0 auto 14px;
+    background:linear-gradient(135deg,var(--oxide),var(--ochre));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; color:white; font-size:22px; font-weight:600;
+    transition:width .5s ease, height .5s ease;
+  }
+  .lt-name{ text-align:center; color:var(--white); font-family:'Fraunces',serif; font-size:17px; margin-bottom:2px;}
+  .lt-handle{ text-align:center; color:#8d8478; font-size:12.5px; margin-bottom:24px; font-family:'JetBrains Mono',monospace;}
+  .lt-link{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:#3a342e; color:var(--white); padding:13px 18px; border-radius:12px; margin-bottom:11px;
+    font-size:13.5px; cursor:pointer; transition:.25s; border:1px solid transparent;
+  }
+  .lt-link:hover{ background:var(--oxide); transform:scale(1.02); }
+  .lt-link.ghost{ border:1px dashed #5a5347; background:transparent; color:#8d8478; font-style:italic; }
+  .lt-link.ghost:hover{ background:transparent; transform:none; }
+  .lt-cta{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    margin-top:20px; padding:14px 20px; border-radius:12px;
+    background:var(--oxide); color:var(--white)!important; text-decoration:none;
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.05em;
+    text-transform:uppercase; transition:.25s; border:1px solid var(--oxide);
+  }
+  .lt-cta:hover{ background:var(--oxide-deep); border-color:var(--oxide-deep); transform:translateY(-2px); }
+  .lt-cta svg{ width:13px; height:13px; flex-shrink:0; }
+  .lt-url{
+    display:block; text-align:center; margin-top:12px; font-family:'JetBrains Mono',monospace;
+    font-size:12px; color:var(--clay); word-break:break-all;
+  }
+  .lt-url a{ color:var(--clay); text-decoration:underline; text-underline-offset:3px; }
+  .lt-toggle{
+    margin-top:22px; display:flex; justify-content:center; gap:8px;
+  }
+  .lt-toggle button{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.05em;
+    padding:7px 14px; border-radius:100px; border:1px solid var(--line); background:var(--white);
+    color:var(--clay); cursor:pointer; transition:.2s;
+  }
+  .lt-toggle button.active{ background:var(--ink); color:var(--white); border-color:var(--ink); }
+
+  /* PROXIMOS PASOS */
+  .steps{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:30px;}
+  .step{ background:var(--white); padding:28px; display:flex; gap:16px; align-items:flex-start;}
+  .step .n{ font-family:'Fraunces',serif; font-style:italic; font-size:30px; color:var(--oxide); line-height:1;}
+  .step p{ margin:0; font-size:14.5px; }
+
+  footer{
+    padding:6vh 6vw 7vh; border-top:1px solid var(--line); text-align:center;
+  }
+  footer .eyebrow{ display:block; margin-bottom:6px; }
+  footer p{ font-size:13px; color:var(--clay); }
+
+  @media (max-width:860px){
+    .hero{ padding:9vh 6vw 7vh; }
+    section{ padding:7vh 6vw; }
+    .plate, .plate.rev{ grid-template-columns:1fr; gap:26px; padding:5vh 0; }
+    .plate .text, .plate.rev .text{ order:1; }
+    .plate .frame, .plate.rev .frame{ order:2; }
+    .pillars{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns:1fr; }
+    .linktree-wrap{ grid-template-columns:1fr; gap:36px; }
+    .lead{ font-size:17px; }
+    .plate .platform-name{ font-size:26px; }
+  }
+
+  @media (max-width:600px){
+    nav{ padding:12px 5vw; gap:14px; }
+    nav .brand{ font-size:10.5px; }
+    .hero .eyebrow{ font-size:10px; margin-bottom:16px; }
+    .hero h1{ font-size:clamp(34px,10vw,52px); }
+    .hero .sub{ font-size:16.5px; margin-top:16px; }
+    .hero .meta{ gap:24px; margin-top:28px; }
+    .section-head h2{ font-size:26px; }
+    .section-head{ margin-bottom:28px; }
+    .lead{ font-size:16px; }
+    .pillar{ padding:26px 22px; }
+    .checklist li{ font-size:14.5px; }
+    .note-box{ font-size:13.5px; padding:14px 16px; }
+    .frame{ padding:10px 10px 0; }
+    .lt-demo{ padding:30px 20px; max-width:100%; }
+    .status-pill{ font-size:9.5px; padding:4px 9px; }
+  }
+
+  @media (max-width:420px){
+    nav .brand-sub{ display:none; }
+    .hero .meta{ flex-direction:column; gap:14px; }
+  }
+
+  @media (hover:none){
+    .frame:hover{ transform:none; }
+    .lt-link:hover{ background:#3a342e; transform:none; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="brand"><b>DISRUPTIVA</b> <span class="brand-sub">· PRESENCIA DIGITAL</span></div>
+  <div class="navlinks">
+    <a href="#resumen">Resumen</a>
+    <a href="#posicionamiento">Posicionamiento</a>
+    <a href="#facebook">Facebook</a>
+    <a href="#instagram">Instagram</a>
+    <a href="#linkedin">LinkedIn</a>
+    <a href="#tiktok">TikTok</a>
+    <a href="#linktree">Linktree</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="hero-stains" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="980" cy="120" rx="260" ry="160" fill="#A8472B" opacity="0.10"/>
+    <ellipse cx="1100" cy="380" rx="220" ry="260" fill="#C08A2E" opacity="0.10"/>
+    <ellipse cx="150" cy="480" rx="300" ry="150" fill="#8C7B6A" opacity="0.12"/>
+    <path d="M700 40 Q 850 100 800 220 Q 760 320 880 360 Q 980 390 940 480" stroke="#A8472B" stroke-width="2" fill="none" opacity="0.25"/>
+  </svg>
+  <div class="hero-inner">
+    <span class="eyebrow">Disruptiva &nbsp;·&nbsp; Reporte de trabajo &nbsp;·&nbsp; Junio 2026</span>
+    <h1>Presencia digital<br><em>de Verónica Virreira</em></h1>
+    <p class="sub">Pinta con tierra. Investiga lo que el suelo recuerda. Esta es la bitácora de cómo organizamos su identidad — perfil por perfil — para que sus redes hablen el mismo idioma.</p>
+    <div class="meta">
+      <div>PLATAFORMAS<b>4 + Linktree</b></div>
+      <div>PERÍODO<b>Junio 2026</b></div>
+      <div>ENFOQUE<b>Marca personal</b></div>
+    </div>
+  </div>
+</header>
+
+<svg class="stroke-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 20 Q 300 0, 600 20 T 1200 20" stroke="#A8472B" stroke-width="1.5" fill="none" opacity="0.4"/>
+</svg>
+
+<section id="resumen" class="reveal">
+  <div class="section-head">
+    <span class="eyebrow">01 — Resumen ejecutivo</span>
+    <h2>Una sola voz, en cuatro redes</h2>
+  </div>
+  <p class="lead">Durante este período reorganizamos por completo la presencia digital de Verónica Virreira en sus cuatro plataformas activas — Facebook, Instagram, LinkedIn y TikTok — y creamos un Linktree que centraliza todos sus canales en un solo enlace.</p>
+  <p class="lead">El objetivo central fue unificar la identidad visual y el mensaje de marca personal en todas las redes, corregir la estructura de vinculación entre Facebook e Instagram para permitir publicación simultánea, y dejar la cuenta de LinkedIn alineada a un perfil internacional.</p>
+  <p class="lead">A continuación se detalla el trabajo realizado en cada plataforma.</p>
+</section>
+
+<section id="posicionamiento" class="reveal">
+  <div class="section-head">
+    <span class="eyebrow">02 — Estrategia</span>
+    <h2>Posicionamiento de marca</h2>
+    <p class="lead">Uno de los cambios más importantes fue estandarizar la misma foto de perfil en las cuatro plataformas. Ya que cuando una persona ve la misma imagen en Instagram, Facebook, LinkedIn y TikTok, el cerebro la asocia de inmediato como la misma marca/persona, sin importar en qué red la encontró primero. Esto reduce la fricción de reconocimiento, genera confianza (perfiles con fotos distintas o inconsistentes generan dudas sobre si es una cuenta auténtica) y refuerza el posicionamiento como una marca personal coherente y profesional.</p>
+  </div>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="swatch" style="background:#A8472B"></div>
+      <span class="num">PILAR 01</span>
+      <h3>Identidad</h3>
+      <p>Quién es: artista visual boliviana, creadora de Geotinta y GeoMotion Ink.</p>
+    </div>
+    <div class="pillar">
+      <div class="swatch" style="background:#C08A2E"></div>
+      <span class="num">PILAR 02</span>
+      <h3>Especialización</h3>
+      <p>Qué hace: investigación de pigmentos naturales, exposiciones, workshops y gestión cultural internacional.</p>
+    </div>
+    <div class="pillar">
+      <div class="swatch" style="background:#8C7B6A"></div>
+      <span class="num">PILAR 03</span>
+      <h3>Alcance</h3>
+      <p>Dónde: presencia confirmada en Bolivia, España, Italia y Brasil, lo que posiciona su trabajo a nivel internacional.</p>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:36px;">En LinkedIn este posicionamiento se profundizó un poco más, reescribiendo la sección <em>"Acerca de"</em> completamente en inglés (a pedido de Verónica), ya que esta red es la que más se usa para conexiones internacionales. El texto la presenta como investigadora y gestora cultural internacional, menciona su participación en Fabriano in Acquarello y Urbino in Acquarello — dos de los festivales de acuarela más reconocidos del mundo — y enlista sus credenciales: Accademia d'Arte de Florencia, reconocimientos internacionales y su rol como speaker certificado EXMA.</p>
+</section>
+
+<svg class="stroke-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 20 Q 300 40, 600 20 T 1200 20" stroke="#C08A2E" stroke-width="1.5" fill="none" opacity="0.4"/>
+</svg>
+
+<section>
+  <div class="section-head reveal">
+    <span class="eyebrow">03 — Plataformas</span>
+    <h2>Trabajo realizado, perfil por perfil</h2>
+  </div>
+
+  <div id="facebook" class="plate reveal">
+    <div class="text">
+      <div class="tagrow"><span class="platform-name">Facebook</span><span class="status-pill">Perfil actualizado</span></div>
+      <ul class="checklist">
+        <li>Foto de perfil unificada con el resto de las redes.</li>
+        <li>Descripción de la página actualizada al nuevo posicionamiento de marca.</li>
+        <li>Página vinculada directamente con la cuenta de Instagram.</li>
+      </ul>
+    </div>
+    <div class="frame"><img src="images/facebook.png" alt="Página de Facebook de Verónica Virreira">
+      <div class="tag"><span>Facebook · Página</span><span>Junio 2026</span></div>
+    </div>
+  </div>
+
+  <div id="instagram" class="plate rev reveal">
+    <div class="text">
+      <div class="tagrow"><span class="platform-name">Instagram</span><span class="status-pill">Perfil actualizado</span></div>
+      <ul class="checklist">
+        <li>Foto de perfil y biografía reescritas con el mismo enfoque de posicionamiento.</li>
+        <li>Cuenta desvinculada del Centro de Cuentas de Meta, donde estaba conectada incorrectamente.</li>
+        <li>Revinculada directamente con la página de Facebook.</li>
+        <li>Enlace del Linktree agregado en la biografía.</li>
+      </ul>
+      <div class="note-box"><b>¿Por qué importa esto?</b> Antes la cuenta pasaba por el Centro de Cuentas de Meta, lo que generaba conflictos al publicar. Conectada directo a la página, ahora se puede publicar contenido desde un solo lugar y que se distribuya automáticamente en ambas redes al mismo tiempo.</div>
+    </div>
+    <div class="frame"><img src="images/instagram.png" alt="Biografía de Instagram @verov_art">
+      <div class="tag"><span>Instagram · @verov_art</span><span>Junio 2026</span></div>
+    </div>
+  </div>
+
+  <div id="linkedin" class="plate reveal">
+    <div class="text">
+      <div class="tagrow"><span class="platform-name">LinkedIn</span><span class="status-pill">Perfil actualizado</span></div>
+      <ul class="checklist">
+        <li>Sección "Acerca de" reescrita en inglés, en conjunto con Verónica.</li>
+        <li>Título (headline) de la cuenta actualizado.</li>
+        <li>Foto de perfil cambiada para mantener consistencia con las demás redes.</li>
+        <li>Teléfono y correo verificados y completados en el perfil.</li>
+      </ul>
+    </div>
+    <div class="frame"><img src="images/linkedin-header.png" alt="Encabezado de LinkedIn">
+      <div class="tag"><span>LinkedIn · Encabezado</span><span>Junio 2026</span></div>
+    </div>
+  </div>
+
+  <div class="plate rev reveal" style="border-top:none; padding-top:0;">
+    <div class="text">
+      <p class="lead" style="font-size:15px;">El "Acerca de" en inglés completo — listo para cualquier curador o productora internacional que llegue a su perfil.</p>
+    </div>
+    <div class="frame"><img src="images/linkedin-about.png" alt="Sección Acerca de en LinkedIn">
+      <div class="tag"><span>LinkedIn · Acerca de</span><span>Junio 2026</span></div>
+    </div>
+  </div>
+
+  <div id="tiktok" class="plate reveal">
+    <div class="text">
+      <div class="tagrow"><span class="platform-name">TikTok</span><span class="status-pill">Perfil actualizado</span></div>
+      <ul class="checklist">
+        <li>Foto de perfil y descripción de la cuenta actualizadas.</li>
+        <li>Se intentó vincular la cuenta con Instagram, pero la plataforma presentó restricciones desde el panel usado.</li>
+      </ul>
+      <div class="note-box"><b>Pendiente:</b> lo más probable es que la vinculación TikTok–Instagram solo pueda completarse directamente desde el dispositivo móvil principal, ya que TikTok suele requerir confirmación desde la app con la sesión activa del propio usuario.</div>
+    </div>
+    <div class="frame"><img src="images/tiktok.png" alt="Perfil de TikTok Verov">
+      <div class="tag"><span>TikTok · @veronica.virreira</span><span>Junio 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<svg class="stroke-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 20 Q 300 0, 600 20 T 1200 20" stroke="#8C7B6A" stroke-width="1.5" fill="none" opacity="0.4"/>
+</svg>
+
+<section id="linktree" class="reveal">
+  <div class="section-head">
+    <span class="eyebrow">04 — Centralización</span>
+    <h2>Linktree: todas sus redes en un link</h2>
+    <p class="lead">Se creó un Linktree para Verónica que centraliza todos sus canales — Instagram, Facebook, LinkedIn y TikTok — en un solo enlace, ya colocado en sus biografías de redes sociales. Cualquier persona que la descubra en una red social encuentra ahí todos sus enlaces relevantes, sin tener que buscarla manualmente plataforma por plataforma, lo que mejora la conversión de seguidores hacia sus distintos canales y facilita el contacto directo.</p>
+  </div>
+  <div class="linktree-wrap">
+    <div class="lt-demo">
+      <div class="lt-avatar" id="ltAvatar">VV</div>
+      <div class="lt-name">Verónica Virreira</div>
+      <div class="lt-handle">@veronica.virreira.art</div>
+      <div class="lt-link">Instagram — @verov_art</div>
+      <div class="lt-link">Página de Facebook</div>
+      <div class="lt-link">LinkedIn — Perfil profesional</div>
+      <div class="lt-link">TikTok — Verov</div>
+      <div class="lt-link ghost">+ Catálogo de obras (próximamente)</div>
+      <a class="lt-cta" href="https://linktr.ee/VeronicaVirreiraArt" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        Abrir Linktree real
+      </a>
+      <span class="lt-url">linktr.ee/<a href="https://linktr.ee/VeronicaVirreiraArt" target="_blank" rel="noopener noreferrer">VeronicaVirreiraArt</a></span>
+    </div>
+    <div>
+      <div class="note-box" style="margin-top:0;"><b>Pendiente:</b> falta incorporar el catálogo de obras dentro del Linktree.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="eyebrow">Disruptiva</span>
+  <p>Reporte de trabajo realizado · Presencia digital de Verónica Virreira · Junio 2026</p>
+</footer>
+
+<script>
+  // scroll progress
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = pct + '%';
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const io2 = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in-view'); io2.unobserve(e.target); } });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.stroke-divider').forEach(el => io2.observe(el));
+
+  // active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.navlinks a');
+  const navObs = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(l=>l.classList.remove('active'));
+        const link = document.querySelector('.navlinks a[href="#'+entry.target.id+'"]');
+        if(link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s=>navObs.observe(s));
+</script>
+
+</body>
+</html>
